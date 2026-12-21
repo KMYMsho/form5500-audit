@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "form5500-audit"
+version = "0.1.0"
+description = "Deterministic streaming accounting-identity and cross-year roll-forward auditor for US DOL Form 5500 public datasets."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Sho Komiyama" }]
+keywords = ["form-5500", "accounting", "auditing", "public-data", "financial-data", "ebsa"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/KMYMsho/form5500-audit"
+Repository = "https://github.com/KMYMsho/form5500-audit"
+Issues = "https://github.com/KMYMsho/form5500-audit/issues"
+
+[project.scripts]
+form5500-audit = "form5500_audit.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

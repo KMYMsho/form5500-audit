@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit test suite
+        env:
+          PYTHONPATH: src
+        run: python3 -B -m unittest discover -s tests -t . -v
+      - name: Install package and smoke-test CLI
+        run: |
+          python3 -m pip install --no-deps .
+          form5500-audit identities examples/synthetic_2024 /tmp/out-id --quiet
+          form5500-audit across-years examples/synthetic_2024 examples/synthetic_2023 /tmp/out-ay --quiet
+          test -s /tmp/out-id/identity-counts.txt
+          test -s /tmp/out-ay/across-years-counts.txt
